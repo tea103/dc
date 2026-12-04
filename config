@@ -1,0 +1,36 @@
+
+sudo apt-get install -y ca-certificates curl gnupg
+
+# Install Docker and Compose
+sudo apt-get install -y docker.io docker-compose-plugin
+
+# Add user to Docker group
+sudo usermod -aG docker $USER
+
+# Start Docker service (after reopening Ubuntu)
+sudo service docker start
+
+# Check Docker Compose version
+docker compose version
+
+# Create project directory
+#mkdir my-docker-app && cd my-docker-app
+
+//start
+# Build and run containers
+docker compose up -d --build
+
+# Check Compose services
+docker compose ps
+
+# List running containers
+docker ps
+
+# Test application
+curl http://localhost:3000
+
+# View logs
+docker compose logs
+
+# Stop containers
+docker compose down
